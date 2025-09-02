@@ -1,44 +1,45 @@
 # 🏠 House Price Prediction Project
 
-A comprehensive machine learning project that predicts Indonesian house prices based on size using Linear Regression.
+A machine learning project that predicts Indonesian house prices based on house size using Linear Regression. This project demonstrates the complete data science workflow from data generation to model deployment.
 
 ## 📋 Project Overview
 
-This project demonstrates the complete data science workflow from data generation to model deployment. Built specifically for the Indonesian real estate market, it predicts house prices in IDR based on house size in square meters.
+This project implements a Linear Regression model to predict house prices in Indonesian Rupiah (IDR) based on house size in square meters. The model is trained on simulated data that reflects realistic Indonesian real estate market conditions.
 
 ## 🎯 Key Features
 
-- **Data Generation**: Realistic Indonesian house price simulation
-- **Data Visualization**: Interactive plots and correlation analysis
-- **Machine Learning**: Linear Regression model with train/test split
-- **Model Evaluation**: R², RMSE, and comprehensive performance metrics
-- **Interactive Predictions**: Easy-to-use price prediction function
-- **Business Insights**: Market analysis and price per m² calculations
+- **Data Generation**: Simulated Indonesian house price dataset (100 houses)
+- **Data Visualization**: Scatter plots and correlation analysis  
+- **Machine Learning**: Linear Regression with 80/20 train-test split
+- **Model Evaluation**: R², RMSE, and performance metrics
+- **Interactive Predictions**: Price prediction function for any house size
+- **Market Analysis**: Price per m² insights for Indonesian market
 
 ## 📊 Model Performance
 
-- **R² Score**: 0.99+ (Excellent accuracy)
-- **RMSE**: ~20M IDR (Very low prediction error)
+- **R² Score**: >0.95 (Excellent accuracy)
+- **RMSE**: ~20M IDR (Low prediction error)
 - **Price Formula**: Price = 15M IDR/m² + 300M IDR base cost
-- **Market Segment**: Mid-range Indonesian property market
+- **Dataset**: 100 houses (50m² average, 10m² std deviation)
 
 ## 🛠️ Technologies Used
 
 - **Python 3.12+**
-- **Pandas** - Data manipulation and analysis
-- **NumPy** - Numerical computations
-- **Matplotlib & Seaborn** - Data visualization
-- **Scikit-learn** - Machine learning algorithms
-- **Jupyter Notebook** - Interactive development
+- **NumPy** - Numerical computations and array operations
+- **Pandas** - Data manipulation and DataFrame operations
+- **Matplotlib** - Data visualization and plotting
+- **Scikit-learn** - Machine learning algorithms and metrics
+- **Seaborn** - Statistical data visualization
+- **Jupyter Notebook** - Interactive development environment
 
 ## 📁 Project Structure
 
 ```
-DATA LEARN/
+house-price-prediction/
 ├── HousePricePrediction.ipynb    # Main project notebook
-├── linear_regression_tutorial.ipynb  # Learning tutorial
-├── linearregression.py          # Python script version
-└── README.md                    # Project documentation
+├── README.md                     # Project documentation
+├── TECHNICAL_DOCUMENTATION.md   # Detailed technical specs
+└── .gitignore                   # Git ignore file
 ```
 
 ## 🚀 Getting Started
@@ -52,41 +53,59 @@ pip install numpy pandas matplotlib scikit-learn seaborn jupyter
 ### Running the Project
 
 1. Clone this repository:
+
 ```bash
-git clone https://github.com/yourusername/house-price-prediction.git
+git clone https://github.com/BayuOzora/house-price-prediction.git
 cd house-price-prediction
 ```
 
 2. Open Jupyter Notebook:
+
 ```bash
 jupyter notebook HousePricePrediction.ipynb
 ```
 
 3. Run all cells to see the complete analysis
 
-## 💡 Usage Examples
+## 💡 Code Examples
 
-### Predict House Price
+### Data Generation
 ```python
-# Example: Predict price for a 65 m² house
-predicted_price = predict_house_price(65)
-print(f"65 m² house → {format_price(predicted_price)}")
-# Output: 65 m² house → Rp 1.28 billion
+# Generate sample Indonesian house data
+np.random.seed(30)
+house_sizes = np.random.normal(50, 10, 100)  # 50m² average, 10m² std
+noise = np.random.normal(0, 20_000_000, 100)  # ±20M IDR variation
+house_prices = 15_000_000 * house_sizes + 300_000_000 + noise
 ```
 
-### Model Insights
-- **Price per m²**: Rp 15 million per square meter
-- **Base cost**: Rp 300 million (fixed costs)
-- **Target market**: Indonesian residential properties (30-100 m²)
+### Model Training
+```python
+# Train Linear Regression model
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=30)
+model = LinearRegression()
+model.fit(X_train, y_train)
+```
+
+### Price Prediction
+```python
+# Predict price for 65 m² house
+def predict_house_price(size):
+    size_df = pd.DataFrame({'Size (m2)': [size]})
+    return model.predict(size_df)[0]
+
+price = predict_house_price(65)
+print(f"65 m² house → Rp {price:,.0f}")
+# Output: 65 m² house → Rp 1,275,000,000
+```
 
 ## 📈 Sample Results
 
-| House Size | Predicted Price | Market Segment |
-|------------|----------------|----------------|
-| 36 m² | Rp 840M | Rumah sederhana |
-| 50 m² | Rp 1.05B | Rumah standar |
-| 70 m² | Rp 1.35B | Rumah menengah |
-| 100 m² | Rp 1.80B | Rumah mewah |
+| House Size | Predicted Price |
+|------------|----------------
+| 36 m²      | Rp 840M         |
+| 50 m²      | Rp 1.05B        |
+| 65 m²      | Rp 1.28B        |
+| 80 m²      | Rp 1.50B        | 
 
 ## 🔮 Future Enhancements
 
@@ -99,11 +118,13 @@ print(f"65 m² house → {format_price(predicted_price)}")
 ## 📚 Learning Outcomes
 
 This project demonstrates:
-- Complete machine learning pipeline
-- Data science best practices
-- Model evaluation and interpretation
-- Business insight generation
-- Code documentation and reproducibility
+
+- Complete machine learning pipeline implementation
+- Data science workflow from generation to deployment
+- Linear regression concepts and evaluation
+- Python libraries for data science
+- Model interpretation and business insights
+- Code documentation and version control
 
 ## 🤝 Contributing
 
@@ -115,15 +136,15 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 👤 Author
 
-**Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
+**Bayu Ozora**
+- GitHub: [@BayuOzora](https://github.com/BayuOzora)
+- Project: [House Price Prediction](https://github.com/BayuOzora/house-price-prediction)
 
 ## 🙏 Acknowledgments
 
-- Indonesian real estate market data references
-- Scikit-learn documentation and community
-- Data science learning resources
+- Indonesian real estate market research
+- Scikit-learn documentation and community  
+- Data science learning resources and tutorials
 
 ---
 
